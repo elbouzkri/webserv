@@ -4,14 +4,14 @@
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 ![Protocol](https://img.shields.io/badge/HTTP-1.1-orange.svg)
 
-**Webserv** is a high-performance, non-blocking HTTP/1.1 server written in C++98. Inspired by the efficiency and architecture of NGINX, it uses I/O multiplexing to handle thousands of concurrent connections with minimal resource usage.
+**Webserv** is a non-blocking HTTP/1.1 server written in C++98. Inspired by the efficiency and architecture of NGINX, it uses `select()` to serve multiple clients from a single process.
 
 ---
 
 ## 🚀 Key Features
 
 - **HTTP/1.1 Support**: Full implementation of `GET`, `POST`, `DELETE`, and `PUT` methods.
-- **I/O Multiplexing**: Scalable architecture using `poll`/`select` for non-blocking I/O.
+- **I/O Multiplexing**: A single event loop built on `select()` for non-blocking I/O.
 - **CGI Support**: Execute dynamic scripts (Python, PHP, Perl, etc.) via Common Gateway Interface.
 - **Virtual Servers**: Host multiple websites on different ports or hostnames.
 - **Auto-Indexing**: Dynamic directory listing generation.

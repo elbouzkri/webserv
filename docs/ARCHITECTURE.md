@@ -5,7 +5,7 @@ Webserv is a high-performance HTTP/1.1 server implemented in C++98. It follows a
 ## Core Components
 
 ### 1. I/O Multiplexing (Selector)
-The server uses a `Selector` class (wrapping `poll` or `select`) to monitor multiple file descriptors (sockets) for readability and writability. This allows a single process to handle thousands of connections without the overhead of multi-threading for every request.
+The server uses a `Selector` class (wrapping `select()`) to monitor multiple file descriptors (sockets) for readability and writability. This allows a single process to serve multiple connections without a thread per request. The number of simultaneous connections is bounded by `FD_SETSIZE` (typically 1024).
 
 ### 2. Core Server (`CoreServer`)
 The `CoreServer` is the central orchestrator. It:
